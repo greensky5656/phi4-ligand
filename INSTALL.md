@@ -54,7 +54,9 @@ Required system tools:
 - Boxed residue capping is enabled by default.
 - Protein and ligand charges default to `auto`.
 - Output is reported in `kcal/mol`.
-- The reported `Score` is a relative local interaction score, not a binding free energy.
+- The reported `dG_bind` is a heuristic local binding estimate, not a rigorous binding free energy.
+- Favorable binding is negative. The default estimate scales both gas interaction and ALPB solvent correction by `0.33`, then adds entropy and optional ligand strain/calibration terms.
+- xTB runs use `ALPB water` by default; disable it with `--xtb-alpb-solvent none`.
 
 ## Useful Commands
 

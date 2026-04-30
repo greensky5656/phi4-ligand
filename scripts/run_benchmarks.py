@@ -5,18 +5,19 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from psi4_ligands.binding import (
+    DEFAULT_XTB_ALPB_SOLVENT,
     HARTREE_TO_KCAL_MOL,
-    binding_energy,
-    estimate_binding_free_energy,
+    estimate_binding_free_energy_terms,
     estimate_entropy_penalty_kcal_mol,
     infer_ligand_formal_charge,
     infer_ligand_rotatable_bonds,
     infer_protein_fragment_charge,
     load_ligand_coords,
+    normalize_xtb_alpb_solvent,
     select_protein_box,
 )
 
@@ -32,13 +33,24 @@ class BenchmarkResult:
     complex_charge: int
     ligand_rotors: int
     docking_affinity_kcal_mol: float | None
+    experimental_binding_kcal_mol: float | None
     e_complex_kcal_mol: float
     e_protein_kcal_mol: float
     e_ligand_kcal_mol: float
     dE_bind_kcal_mol: float
+    gas_dE_bind_kcal_mol: float
+    solvent_correction_kcal_mol: float
+    ligand_strain_kcal_mol: float
     entropy_penalty_kcal_mol: float
     interaction_scale: float
+    solvent_correction_scale: float
+    ligand_strain_scale: float
+    dG_uncalibrated_kcal_mol: float
+    calibration_slope: float
+    calibration_offset_kcal_mol: float
     dG_bind_kcal_mol: float
+    ddG_bind_kcal_mol: float | None = None
+    experimental_ddG_kcal_mol: float | None = None
 
 
 def _parse_args() -> argparse.Namespace:
@@ -75,8 +87,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--threads", type=int, default=1, help="Backend threads")
     parser.add_argument(
         "--xtb-alpb-solvent",
-        default="water",
-        help="Optional ALPB solvent for xTB methods",
+        default=DEFAULT_XTB_ALPB_SOLVENT,
+        help="ALPB solvent for xTB methods (default: water; use 'none' to disable)",
     )
     parser.add_argument(
         "--xtb-alpb-state",
@@ -85,8 +97,46 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--interaction-scale",
         type=float,
-        default=0.35,
+        default=0.33,
         help="Compression factor for heuristic dG_bind estimation",
+    )
+    parser.add_argument(
+        "--solvent-correction-scale",
+        type=float,
+        default=0.33,
+        help="Scale factor for the ALPB solvent correction term",
+    )
+    parser.add_argument(
+        "--ligand-strain-scale",
+        type=float,
+        default=1.0,
+        help="Scale factor for ligand conformational strain",
+    )
+    parser.add_argument(
+        "--ligand-conformers",
+        type=int,
+        default=0,
+        help="Generate this many free-ligand conformers for strain correction",
+    )
+    parser.add_argument(
+        "--calibration-slope",
+        type=float,
+        default=1.0,
+        help="Linear calibration slope applied to the uncalibrated dG estimate",
+    )
+    parser.add_argument(
+        "--calibration-offset-kcal-mol",
+        type=float,
+        default=0.0,
+        help="Linear calibration offset applied after the slope in kcal/mol",
+    )
+    parser.add_argument(
+        "--fit-calibration-column",
+        help="Manifest column containing experimental binding energies for fitting slope/offset",
+    )
+    parser.add_argument(
+        "--reference-run",
+        help="Run name to use as the ddG reference (default: first completed run)",
     )
     parser.add_argument(
         "--entropy-penalty-kcal-mol",
@@ -135,6 +185,7 @@ def _run_one(
     manifest_row: dict[str, str] | None,
     args: argparse.Namespace,
 ) -> BenchmarkResult:
+    xtb_alpb_solvent = normalize_xtb_alpb_solvent(args.xtb_alpb_solvent)
     ligand_path = run_dir / "ligand.sdf"
     receptor_path = run_dir / "receptor.pdb"
 
@@ -155,19 +206,6 @@ def _run_one(
     ligand_rotors = infer_ligand_rotatable_bonds(str(ligand_path))
     complex_charge = protein_charge + ligand_charge
 
-    e_complex, e_protein, e_ligand, delta = binding_energy(
-        protein_coords,
-        ligand_coords,
-        method=args.method,
-        basis=args.basis,
-        protein_charge=protein_charge,
-        ligand_charge=ligand_charge,
-        complex_charge=complex_charge,
-        threads=args.threads,
-        xtb_alpb_solvent=args.xtb_alpb_solvent,
-        xtb_alpb_state=args.xtb_alpb_state,
-    )
-
     if args.entropy_penalty_kcal_mol is None:
         entropy_penalty = estimate_entropy_penalty_kcal_mol(
             ligand_rotors,
@@ -177,17 +215,37 @@ def _run_one(
     else:
         entropy_penalty = args.entropy_penalty_kcal_mol
 
-    dG_bind = estimate_binding_free_energy(
-        delta,
+    terms = estimate_binding_free_energy_terms(
+        protein_coords,
+        ligand_coords,
+        method=args.method,
+        basis=args.basis,
+        protein_charge=protein_charge,
+        ligand_charge=ligand_charge,
+        complex_charge=complex_charge,
+        threads=args.threads,
+        xtb_alpb_solvent=xtb_alpb_solvent,
+        xtb_alpb_state=args.xtb_alpb_state,
         interaction_scale=args.interaction_scale,
+        solvent_correction_scale=args.solvent_correction_scale,
+        ligand_strain_scale=args.ligand_strain_scale,
         entropy_penalty_kcal_mol=entropy_penalty,
+        ligand_sdf_path=str(ligand_path),
+        ligand_conformers=args.ligand_conformers,
+        calibration_slope=args.calibration_slope,
+        calibration_offset_kcal_mol=args.calibration_offset_kcal_mol,
     )
 
     docking_affinity = None
+    experimental_binding = None
     if manifest_row is not None:
         raw_value = manifest_row.get("score_only_affinity_kcal_per_mol", "").strip()
         if raw_value:
             docking_affinity = float(raw_value)
+        if args.fit_calibration_column:
+            raw_experimental = manifest_row.get(args.fit_calibration_column, "").strip()
+            if raw_experimental:
+                experimental_binding = float(raw_experimental)
 
     return BenchmarkResult(
         run=run_dir.name,
@@ -199,14 +257,80 @@ def _run_one(
         complex_charge=complex_charge,
         ligand_rotors=ligand_rotors,
         docking_affinity_kcal_mol=docking_affinity,
-        e_complex_kcal_mol=_kcal_mol(e_complex),
-        e_protein_kcal_mol=_kcal_mol(e_protein),
-        e_ligand_kcal_mol=_kcal_mol(e_ligand),
-        dE_bind_kcal_mol=_kcal_mol(delta),
+        experimental_binding_kcal_mol=experimental_binding,
+        e_complex_kcal_mol=_kcal_mol(terms.e_complex_hartree),
+        e_protein_kcal_mol=_kcal_mol(terms.e_protein_hartree),
+        e_ligand_kcal_mol=_kcal_mol(terms.e_ligand_hartree),
+        dE_bind_kcal_mol=_kcal_mol(terms.dE_bind_hartree),
+        gas_dE_bind_kcal_mol=_kcal_mol(terms.gas_dE_bind_hartree),
+        solvent_correction_kcal_mol=_kcal_mol(terms.solvent_correction_hartree),
+        ligand_strain_kcal_mol=_kcal_mol(terms.ligand_strain_hartree),
         entropy_penalty_kcal_mol=entropy_penalty,
         interaction_scale=args.interaction_scale,
-        dG_bind_kcal_mol=_kcal_mol(dG_bind),
+        solvent_correction_scale=args.solvent_correction_scale,
+        ligand_strain_scale=args.ligand_strain_scale,
+        dG_uncalibrated_kcal_mol=terms.dG_uncalibrated_kcal_mol,
+        calibration_slope=args.calibration_slope,
+        calibration_offset_kcal_mol=args.calibration_offset_kcal_mol,
+        dG_bind_kcal_mol=terms.dG_bind_kcal_mol,
     )
+
+
+def _fit_linear_calibration(results: list[BenchmarkResult]) -> tuple[float, float] | None:
+    pairs = [
+        (row.dG_uncalibrated_kcal_mol, row.experimental_binding_kcal_mol)
+        for row in results
+        if row.experimental_binding_kcal_mol is not None
+    ]
+    if len(pairs) < 2:
+        return None
+    xs = [pair[0] for pair in pairs]
+    ys = [pair[1] for pair in pairs]
+    x_mean = sum(xs) / len(xs)
+    y_mean = sum(ys) / len(ys)
+    variance = sum((x - x_mean) ** 2 for x in xs)
+    if variance == 0:
+        return None
+    slope = sum((x - x_mean) * (y - y_mean) for x, y in pairs) / variance
+    offset = y_mean - slope * x_mean
+    return slope, offset
+
+
+def _apply_report_calculations(
+    results: list[BenchmarkResult],
+    args: argparse.Namespace,
+) -> list[BenchmarkResult]:
+    calibration = _fit_linear_calibration(results) if args.fit_calibration_column else None
+    if calibration is not None:
+        slope, offset = calibration
+        results = [
+            replace(
+                row,
+                calibration_slope=slope,
+                calibration_offset_kcal_mol=offset,
+                dG_bind_kcal_mol=slope * row.dG_uncalibrated_kcal_mol + offset,
+            )
+            for row in results
+        ]
+
+    if not results:
+        return results
+    reference_name = args.reference_run or results[0].run
+    reference = next((row for row in results if row.run == reference_name), results[0])
+    reference_experimental = reference.experimental_binding_kcal_mol
+    return [
+        replace(
+            row,
+            ddG_bind_kcal_mol=row.dG_bind_kcal_mol - reference.dG_bind_kcal_mol,
+            experimental_ddG_kcal_mol=(
+                row.experimental_binding_kcal_mol - reference_experimental
+                if row.experimental_binding_kcal_mol is not None
+                and reference_experimental is not None
+                else None
+            ),
+        )
+        for row in results
+    ]
 
 
 def _write_tsv(results: list[BenchmarkResult], output_path: Path) -> None:
@@ -220,13 +344,24 @@ def _write_tsv(results: list[BenchmarkResult], output_path: Path) -> None:
         "complex_charge",
         "ligand_rotors",
         "docking_affinity_kcal_mol",
+        "experimental_binding_kcal_mol",
         "e_complex_kcal_mol",
         "e_protein_kcal_mol",
         "e_ligand_kcal_mol",
         "dE_bind_kcal_mol",
+        "gas_dE_bind_kcal_mol",
+        "solvent_correction_kcal_mol",
+        "ligand_strain_kcal_mol",
         "entropy_penalty_kcal_mol",
         "interaction_scale",
+        "solvent_correction_scale",
+        "ligand_strain_scale",
+        "dG_uncalibrated_kcal_mol",
+        "calibration_slope",
+        "calibration_offset_kcal_mol",
         "dG_bind_kcal_mol",
+        "ddG_bind_kcal_mol",
+        "experimental_ddG_kcal_mol",
     ]
     with output_path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t")
@@ -252,17 +387,22 @@ def _write_markdown(
         f"Method: `{args.method}`",
         f"Box padding: `{args.box_padding_angstroms}` A",
         f"Capping: `{'on' if args.cap_box_residues else 'off'}`",
-        f"xTB solvent: `{args.xtb_alpb_solvent or 'none'}`",
-        f"dG model: `dG_bind = interaction_scale * dE_bind + entropy_penalty`",
+        f"xTB solvent: `{normalize_xtb_alpb_solvent(args.xtb_alpb_solvent) or 'none'}`",
+        f"dG model: `dG_raw = interaction_scale * dE_gas + solvent_scale * dG_solv + strain_scale * strain + entropy`; `dG_bind = calibration_slope * dG_raw + calibration_offset`",
+        f"Ligand conformers: `{args.ligand_conformers}`",
+        f"Reference run: `{args.reference_run or (results[0].run if results else '')}`",
         "",
-        "| run | docking_affinity | dE_bind | entropy_penalty | dG_bind |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| run | docking_affinity | experimental | dE_gas | dG_solv | strain | entropy | dG_raw | dG_bind | ddG_bind | experimental_ddG |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in results:
         lines.append(
             f"| {row.run} | {_fmt(row.docking_affinity_kcal_mol, 3)} | "
-            f"{_fmt(row.dE_bind_kcal_mol)} | {_fmt(row.entropy_penalty_kcal_mol)} | "
-            f"{_fmt(row.dG_bind_kcal_mol)} |"
+            f"{_fmt(row.experimental_binding_kcal_mol)} | "
+            f"{_fmt(row.gas_dE_bind_kcal_mol)} | {_fmt(row.solvent_correction_kcal_mol)} | "
+            f"{_fmt(row.ligand_strain_kcal_mol)} | {_fmt(row.entropy_penalty_kcal_mol)} | "
+            f"{_fmt(row.dG_uncalibrated_kcal_mol)} | {_fmt(row.dG_bind_kcal_mol)} | "
+            f"{_fmt(row.ddG_bind_kcal_mol)} | {_fmt(row.experimental_ddG_kcal_mol)} |"
         )
     output_path.write_text("\n".join(lines) + "\n")
 
@@ -282,8 +422,9 @@ def main() -> int:
         results.append(result)
         report_tsv = benchmarks_dir / f"{args.report_prefix}.tsv"
         report_md = benchmarks_dir / f"{args.report_prefix}.md"
-        _write_tsv(results, report_tsv)
-        _write_markdown(results, report_md, args)
+        report_results = _apply_report_calculations(results, args)
+        _write_tsv(report_results, report_tsv)
+        _write_markdown(report_results, report_md, args)
         print(
             f"{result.run}: docking={_fmt(result.docking_affinity_kcal_mol, 3)} "
             f"dE_bind={result.dE_bind_kcal_mol:.2f} dG_bind={result.dG_bind_kcal_mol:.2f}",

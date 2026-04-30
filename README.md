@@ -44,9 +44,22 @@ Example with explicit `dG_bind` tuning:
   --method gfn2-xtb \
   --box-padding-angstroms 4 \
   --xtb-alpb-solvent water \
-  --interaction-scale 0.35 \
+  --interaction-scale 0.33 \
+  --solvent-correction-scale 0.33 \
   --entropy-base-kcal-mol 6.0 \
   --entropy-per-rotor-kcal-mol 0.8
+```
+
+Example with a small free-ligand conformer ensemble for a ligand strain term:
+
+```bash
+.venv311/bin/python -m psi4_ligands.cli \
+  --protein-pdb samples/B49_receptor.pdb \
+  --ligand-sdf samples/B49_ligandl.sdf \
+  --method gfn2-xtb \
+  --box-padding-angstroms 4 \
+  --xtb-alpb-solvent water \
+  --ligand-conformers 8
 ```
 
 Equivalent wrapper script:
@@ -83,10 +96,14 @@ GFN-xTB support:
 - The repo uses `tblite` for `gfn1-xtb`, `gfn2-xtb`, and `ipea1-xtb`.
 - On Homebrew-based macOS installs, `tblite` needs `libomp` and `pkgconf` available during installation.
 - `./scripts/bootstrap.sh` installs `tblite` automatically when `libomp` is present.
-- Optional ALPB solvent can be enabled with `--xtb-alpb-solvent`.
+- xTB runs use `ALPB water` by default; disable it with `--xtb-alpb-solvent none`.
 - Boxed protein fragments are capped by default with backbone-based ACE/NME-style caps.
 - Capping can be disabled with `--no-cap-box-residues` or `./scripts/run_score.sh --no-cap`.
 - Protein and ligand charges default to `auto` for CLI runs.
-- `dE_bind` is the raw local interaction energy.
-- `dG_bind` is a heuristic estimate computed from the interaction energy with a compression factor and an entropy penalty.
+- `dE_bind` is the raw local interaction energy with the selected solvent model.
+- `dE_gas` is the raw gas-phase local interaction energy.
+- `dG_solv` is the ALPB solvent correction, computed as `dE_bind - dE_gas`.
+- `strain` is an optional ligand conformational strain correction from generated free-ligand conformers.
+- `dG_bind` uses the favorable-binding-is-negative convention and is estimated as `interaction_scale * dE_gas + solvent_correction_scale * dG_solv + ligand_strain_scale * strain + entropy_penalty`, followed by optional linear calibration.
+- The default interaction and solvent correction scales are both `0.33`; using a full solvent correction can overcompensate local fragment scores and flip the sign.
 - The default entropy penalty is `6.0 + 0.8 * N_rotatable_bonds` kcal/mol, but it can be overridden from the CLI.

@@ -11,10 +11,11 @@ from typing import Iterable, List, Sequence, Tuple
 from Bio.PDB import PDBParser
 import numpy as np
 from rdkit import Chem
-from rdkit.Chem import rdMolDescriptors
+from rdkit.Chem import AllChem, rdMolDescriptors
 
 
 HARTREE_TO_KCAL_MOL = 627.509474
+DEFAULT_XTB_ALPB_SOLVENT = "water"
 
 
 def _guess_element(name: str) -> str:
@@ -65,6 +66,33 @@ class BoxSelection:
     residues: tuple[ResidueRef, ...]
     atoms: tuple[AtomCoord, ...]
     cap_atoms: tuple[AtomCoord, ...]
+
+
+@dataclass(frozen=True)
+class BindingEnergyBreakdown:
+    e_complex_hartree: float
+    e_protein_hartree: float
+    e_ligand_hartree: float
+    dE_bind_hartree: float
+    gas_dE_bind_hartree: float
+    solvent_correction_hartree: float
+    ligand_strain_hartree: float
+    entropy_penalty_kcal_mol: float
+    interaction_scale: float
+    solvent_correction_scale: float
+    ligand_strain_scale: float
+    calibration_slope: float
+    calibration_offset_kcal_mol: float
+    dG_uncalibrated_hartree: float
+    dG_bind_hartree: float
+
+    @property
+    def dG_uncalibrated_kcal_mol(self) -> float:
+        return self.dG_uncalibrated_hartree * HARTREE_TO_KCAL_MOL
+
+    @property
+    def dG_bind_kcal_mol(self) -> float:
+        return self.dG_bind_hartree * HARTREE_TO_KCAL_MOL
 
 
 def _atom_sort_key(atom) -> tuple:
@@ -364,6 +392,87 @@ def load_ligand_coords(sdf_path: str) -> List[AtomCoord]:
     return coords
 
 
+def _ligand_conformer_coords(
+    sdf_path: str,
+    max_conformers: int,
+    random_seed: int = 61453,
+) -> list[list[AtomCoord]]:
+    if max_conformers <= 0:
+        return []
+
+    supplier = Chem.SDMolSupplier(sdf_path, sanitize=True, removeHs=False)
+    mol = next((m for m in supplier if m is not None), None)
+    if mol is None:
+        raise ValueError(f"No valid molecule found in {sdf_path}")
+
+    work_mol = Chem.Mol(mol)
+
+    params = AllChem.ETKDGv3()
+    params.randomSeed = random_seed
+    params.pruneRmsThresh = 0.5
+    params.numThreads = 0
+    conformer_ids = list(AllChem.EmbedMultipleConfs(work_mol, max_conformers, params))
+    if not conformer_ids:
+        return []
+
+    properties = AllChem.MMFFGetMoleculeProperties(work_mol)
+    for conformer_id in conformer_ids:
+        if properties is not None:
+            AllChem.MMFFOptimizeMolecule(
+                work_mol,
+                mmffVariant="MMFF94s",
+                confId=conformer_id,
+                maxIters=200,
+            )
+        else:
+            AllChem.UFFOptimizeMolecule(work_mol, confId=conformer_id, maxIters=200)
+
+    conformers: list[list[AtomCoord]] = []
+    for conformer_id in conformer_ids:
+        conformer = work_mol.GetConformer(conformer_id)
+        coords: list[AtomCoord] = []
+        for atom in work_mol.GetAtoms():
+            pos = conformer.GetAtomPosition(atom.GetIdx())
+            coords.append(AtomCoord(atom.GetSymbol(), pos.x, pos.y, pos.z))
+        conformers.append(coords)
+    return conformers
+
+
+def estimate_ligand_strain_energy(
+    ligand_sdf_path: str,
+    bound_ligand_energy_hartree: float,
+    method: str,
+    ligand_charge: int,
+    multiplicity: int,
+    threads: int,
+    max_conformers: int = 0,
+) -> float:
+    if max_conformers <= 0:
+        return 0.0
+
+    method_normalized = method.strip().lower()
+    if not (method_normalized.endswith("-xtb") or method_normalized == "xtb"):
+        raise ValueError("Ligand strain conformer scoring is currently supported for xTB methods")
+
+    conformers = _ligand_conformer_coords(ligand_sdf_path, max_conformers=max_conformers)
+    if not conformers:
+        return 0.0
+
+    free_ligand_energy = min(
+        _run_xtb_energy(
+            coords,
+            method=method,
+            charge=ligand_charge,
+            multiplicity=multiplicity,
+            threads=threads,
+            solvent=None,
+            solvent_state=None,
+        )
+        for coords in conformers
+    )
+    return max(0.0, bound_ligand_energy_hartree - free_ligand_energy)
+
+
 def _coords_to_psi4_geometry(coords: Iterable[AtomCoord], charge: int, multiplicity: int) -> str:
     lines = [f"{charge} {multiplicity}"]
     for atom in coords:
@@ -575,6 +684,17 @@ def _run_xtb_energy(
     return float(result.get("energy"))
 
 
+def normalize_xtb_alpb_solvent(solvent: str | None) -> str | None:
+    if solvent is None:
+        return DEFAULT_XTB_ALPB_SOLVENT
+    normalized = solvent.strip()
+    if not normalized:
+        return DEFAULT_XTB_ALPB_SOLVENT
+    if normalized.lower() in {"none", "off", "vacuum", "gas"}:
+        return None
+    return normalized
+
+
 def binding_energy(
     protein_coords: Iterable[AtomCoord],
     ligand_coords: Iterable[AtomCoord],
@@ -585,7 +705,7 @@ def binding_energy(
     complex_charge: int | None = None,
     multiplicity: int = 1,
     threads: int = 1,
-    xtb_alpb_solvent: str | None = None,
+    xtb_alpb_solvent: str | None = DEFAULT_XTB_ALPB_SOLVENT,
     xtb_alpb_state: str | None = None,
 ) -> Tuple[float, float, float, float]:
     protein_list = list(protein_coords)
@@ -593,6 +713,11 @@ def binding_energy(
     method_normalized = method.strip().lower()
     if complex_charge is None:
         complex_charge = protein_charge + ligand_charge
+    xtb_alpb_solvent = (
+        normalize_xtb_alpb_solvent(xtb_alpb_solvent)
+        if xtb_alpb_solvent is not None
+        else None
+    )
 
     if method_normalized.endswith("-xtb") or method_normalized == "xtb":
         e_protein = _run_xtb_energy(
@@ -654,7 +779,7 @@ def binding_energy(
 
 def estimate_binding_free_energy(
     interaction_energy_hartree: float,
-    interaction_scale: float = 0.35,
+    interaction_scale: float = 0.33,
     entropy_penalty_kcal_mol: float = 10.0,
 ) -> float:
     if interaction_scale < 0:
@@ -662,6 +787,119 @@ def estimate_binding_free_energy(
     return (
         interaction_energy_hartree * interaction_scale
         + entropy_penalty_kcal_mol / HARTREE_TO_KCAL_MOL
+    )
+
+
+def estimate_binding_free_energy_terms(
+    protein_coords: Iterable[AtomCoord],
+    ligand_coords: Iterable[AtomCoord],
+    method: str,
+    basis: str,
+    protein_charge: int = 0,
+    ligand_charge: int = 0,
+    complex_charge: int | None = None,
+    multiplicity: int = 1,
+    threads: int = 1,
+    xtb_alpb_solvent: str | None = DEFAULT_XTB_ALPB_SOLVENT,
+    xtb_alpb_state: str | None = None,
+    interaction_scale: float = 0.33,
+    solvent_correction_scale: float = 0.33,
+    ligand_strain_scale: float = 1.0,
+    entropy_penalty_kcal_mol: float = 10.0,
+    ligand_sdf_path: str | None = None,
+    ligand_conformers: int = 0,
+    calibration_slope: float = 1.0,
+    calibration_offset_kcal_mol: float = 0.0,
+) -> BindingEnergyBreakdown:
+    if interaction_scale < 0:
+        raise ValueError("Interaction scale must be non-negative")
+    if solvent_correction_scale < 0:
+        raise ValueError("Solvent correction scale must be non-negative")
+    if ligand_strain_scale < 0:
+        raise ValueError("Ligand strain scale must be non-negative")
+
+    protein_list = list(protein_coords)
+    ligand_list = list(ligand_coords)
+    solvent = (
+        normalize_xtb_alpb_solvent(xtb_alpb_solvent)
+        if xtb_alpb_solvent is not None
+        else None
+    )
+
+    e_complex, e_protein, e_ligand, solvated_delta = binding_energy(
+        protein_list,
+        ligand_list,
+        method=method,
+        basis=basis,
+        protein_charge=protein_charge,
+        ligand_charge=ligand_charge,
+        complex_charge=complex_charge,
+        multiplicity=multiplicity,
+        threads=threads,
+        xtb_alpb_solvent=solvent,
+        xtb_alpb_state=xtb_alpb_state,
+    )
+
+    if solvent is None:
+        gas_delta = solvated_delta
+        gas_ligand_energy = e_ligand
+    else:
+        _gas_complex, _gas_protein, gas_ligand_energy, gas_delta = binding_energy(
+            protein_list,
+            ligand_list,
+            method=method,
+            basis=basis,
+            protein_charge=protein_charge,
+            ligand_charge=ligand_charge,
+            complex_charge=complex_charge,
+            multiplicity=multiplicity,
+            threads=threads,
+            xtb_alpb_solvent=None,
+            xtb_alpb_state=None,
+        )
+
+    solvent_correction = solvated_delta - gas_delta
+    ligand_strain = 0.0
+    if ligand_conformers > 0:
+        if ligand_sdf_path is None:
+            raise ValueError("ligand_sdf_path is required when ligand_conformers > 0")
+        ligand_strain = estimate_ligand_strain_energy(
+            ligand_sdf_path,
+            bound_ligand_energy_hartree=gas_ligand_energy,
+            method=method,
+            ligand_charge=ligand_charge,
+            multiplicity=multiplicity,
+            threads=threads,
+            max_conformers=ligand_conformers,
+        )
+
+    dG_uncalibrated = (
+        interaction_scale * gas_delta
+        + solvent_correction_scale * solvent_correction
+        + ligand_strain_scale * ligand_strain
+        + entropy_penalty_kcal_mol / HARTREE_TO_KCAL_MOL
+    )
+    dG_bind = (
+        calibration_slope * dG_uncalibrated
+        + calibration_offset_kcal_mol / HARTREE_TO_KCAL_MOL
+    )
+
+    return BindingEnergyBreakdown(
+        e_complex_hartree=e_complex,
+        e_protein_hartree=e_protein,
+        e_ligand_hartree=e_ligand,
+        dE_bind_hartree=solvated_delta,
+        gas_dE_bind_hartree=gas_delta,
+        solvent_correction_hartree=solvent_correction,
+        ligand_strain_hartree=ligand_strain,
+        entropy_penalty_kcal_mol=entropy_penalty_kcal_mol,
+        interaction_scale=interaction_scale,
+        solvent_correction_scale=solvent_correction_scale,
+        ligand_strain_scale=ligand_strain_scale,
+        calibration_slope=calibration_slope,
+        calibration_offset_kcal_mol=calibration_offset_kcal_mol,
+        dG_uncalibrated_hartree=dG_uncalibrated,
+        dG_bind_hartree=dG_bind,
     )
 
 

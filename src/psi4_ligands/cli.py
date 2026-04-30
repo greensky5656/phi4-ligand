@@ -6,17 +6,18 @@ import argparse
 import sys
 
 from .binding import (
-    binding_energy,
-    estimate_binding_free_energy,
+    DEFAULT_XTB_ALPB_SOLVENT,
+    HARTREE_TO_KCAL_MOL,
+    estimate_binding_free_energy_terms,
     estimate_entropy_penalty_kcal_mol,
     infer_ligand_formal_charge,
     infer_ligand_rotatable_bonds,
     infer_protein_fragment_charge,
     load_ligand_coords,
     load_protein_coords,
+    normalize_xtb_alpb_solvent,
     select_protein_box,
 )
-from .binding import HARTREE_TO_KCAL_MOL
 
 
 def _parse_charge_argument(value: str) -> str | int:
@@ -82,7 +83,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--xtb-alpb-solvent",
-        help="Optional ALPB solvent for xTB methods, for example water",
+        default=DEFAULT_XTB_ALPB_SOLVENT,
+        help="ALPB solvent for xTB methods (default: water; use 'none' to disable)",
     )
     parser.add_argument(
         "--xtb-alpb-state",
@@ -91,8 +93,38 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--interaction-scale",
         type=float,
-        default=0.35,
-        help="Scale factor that compresses the raw interaction energy before dG estimation (default: 0.35)",
+        default=0.33,
+        help="Scale factor that compresses the raw interaction energy before dG estimation (default: 0.33)",
+    )
+    parser.add_argument(
+        "--solvent-correction-scale",
+        type=float,
+        default=0.33,
+        help="Scale factor for the ALPB solvent correction term (default: 0.33)",
+    )
+    parser.add_argument(
+        "--ligand-strain-scale",
+        type=float,
+        default=1.0,
+        help="Scale factor for ligand conformational strain (default: 1.0)",
+    )
+    parser.add_argument(
+        "--ligand-conformers",
+        type=int,
+        default=0,
+        help="Generate this many free-ligand conformers for a strain correction (default: 0/off)",
+    )
+    parser.add_argument(
+        "--calibration-slope",
+        type=float,
+        default=1.0,
+        help="Linear calibration slope applied to the uncalibrated dG estimate (default: 1.0)",
+    )
+    parser.add_argument(
+        "--calibration-offset-kcal-mol",
+        type=float,
+        default=0.0,
+        help="Linear calibration offset applied after the slope in kcal/mol (default: 0.0)",
     )
     parser.add_argument(
         "--entropy-penalty-kcal-mol",
@@ -117,6 +149,7 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    xtb_alpb_solvent = normalize_xtb_alpb_solvent(args.xtb_alpb_solvent)
 
     ligand_coords = load_ligand_coords(args.ligand_sdf)
     if args.box_padding_angstroms is None:
@@ -157,20 +190,6 @@ def main(argv: list[str] | None = None) -> int:
     else:
         complex_charge = args.complex_charge
 
-    e_complex, e_protein, e_ligand, delta = binding_energy(
-        protein_coords,
-        ligand_coords,
-        method=args.method,
-        basis=args.basis,
-        protein_charge=protein_charge,
-        ligand_charge=ligand_charge,
-        complex_charge=complex_charge,
-        multiplicity=args.multiplicity,
-        threads=args.threads,
-        xtb_alpb_solvent=args.xtb_alpb_solvent,
-        xtb_alpb_state=args.xtb_alpb_state,
-    )
-
     if args.entropy_penalty_kcal_mol is None:
         entropy_penalty_kcal_mol = estimate_entropy_penalty_kcal_mol(
             ligand_rotatable_bonds,
@@ -180,10 +199,26 @@ def main(argv: list[str] | None = None) -> int:
     else:
         entropy_penalty_kcal_mol = args.entropy_penalty_kcal_mol
 
-    delta_g_bind = estimate_binding_free_energy(
-        delta,
+    terms = estimate_binding_free_energy_terms(
+        protein_coords,
+        ligand_coords,
+        method=args.method,
+        basis=args.basis,
+        protein_charge=protein_charge,
+        ligand_charge=ligand_charge,
+        complex_charge=complex_charge,
+        multiplicity=args.multiplicity,
+        threads=args.threads,
+        xtb_alpb_solvent=xtb_alpb_solvent,
+        xtb_alpb_state=args.xtb_alpb_state,
         interaction_scale=args.interaction_scale,
+        solvent_correction_scale=args.solvent_correction_scale,
+        ligand_strain_scale=args.ligand_strain_scale,
         entropy_penalty_kcal_mol=entropy_penalty_kcal_mol,
+        ligand_sdf_path=args.ligand_sdf,
+        ligand_conformers=args.ligand_conformers,
+        calibration_slope=args.calibration_slope,
+        calibration_offset_kcal_mol=args.calibration_offset_kcal_mol,
     )
 
     if selected_residues is not None:
@@ -196,18 +231,31 @@ def main(argv: list[str] | None = None) -> int:
         f"complex={complex_charge}"
     )
     print(f"Ligand rotors  : {ligand_rotatable_bonds}")
-    if args.xtb_alpb_solvent:
+    if xtb_alpb_solvent:
         print(
-            f"xTB solvent    : ALPB {args.xtb_alpb_solvent}"
+            f"xTB solvent    : ALPB {xtb_alpb_solvent}"
             + (f" ({args.xtb_alpb_state})" if args.xtb_alpb_state else "")
         )
-    print("Model note     : heuristic dG_bind estimate derived from the local interaction energy")
-    print(f"E_complex: {e_complex * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
-    print(f"E_protein: {e_protein * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
-    print(f"E_ligand : {e_ligand * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
-    print(f"dE_bind  : {delta * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
-    print(f"dG terms : scale={args.interaction_scale:.3f}, entropy={entropy_penalty_kcal_mol:.2f} kcal/mol")
-    print(f"dG_bind  : {delta_g_bind * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    elif args.method.strip().lower().endswith("-xtb") or args.method.strip().lower() == "xtb":
+        print("xTB solvent    : none")
+    print("Model note     : heuristic dG_bind estimate with gas, solvent, strain, entropy, and calibration terms")
+    print(f"E_complex: {terms.e_complex_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"E_protein: {terms.e_protein_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"E_ligand : {terms.e_ligand_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"dE_bind  : {terms.dE_bind_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"dE_gas   : {terms.gas_dE_bind_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"dG_solv  : {terms.solvent_correction_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(f"strain   : {terms.ligand_strain_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    print(
+        "dG terms : "
+        f"interaction_scale={args.interaction_scale:.3f}, "
+        f"solvent_scale={args.solvent_correction_scale:.3f}, "
+        f"strain_scale={args.ligand_strain_scale:.3f}, "
+        f"entropy={entropy_penalty_kcal_mol:.2f} kcal/mol, "
+        f"calibration={args.calibration_slope:.3f}x + {args.calibration_offset_kcal_mol:.2f} kcal/mol"
+    )
+    print(f"dG_raw   : {terms.dG_uncalibrated_kcal_mol:.2f} kcal/mol")
+    print(f"dG_bind  : {terms.dG_bind_kcal_mol:.2f} kcal/mol")
     return 0
 
 
