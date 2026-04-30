@@ -1,0 +1,46 @@
+AutoDock Vina v1.2.7
+#################################################################
+# If you used AutoDock Vina in your work, please cite:          #
+#                                                               #
+# J. Eberhardt, D. Santos-Martins, A. F. Tillack, and S. Forli  #
+# AutoDock Vina 1.2.0: New Docking Methods, Expanded Force      #
+# Field, and Python Bindings, J. Chem. Inf. Model. (2021)       #
+# DOI 10.1021/acs.jcim.1c00203                                  #
+#                                                               #
+# O. Trott, A. J. Olson,                                        #
+# AutoDock Vina: improving the speed and accuracy of docking    #
+# with a new scoring function, efficient optimization and       #
+# multithreading, J. Comp. Chem. (2010)                         #
+# DOI 10.1002/jcc.21334                                         #
+#                                                               #
+# Please see https://github.com/ccsb-scripps/AutoDock-Vina for  #
+# more information.                                             #
+#################################################################
+
+Scoring function : vina
+Rigid receptor: /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/vina_analysis/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_7/receptor.pdbqt
+Ligand: /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/vina_analysis/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_7/ligand.pdbqt
+Grid center: X 0.344 Y -10.884 Z -10.287
+Grid size  : X 22.154 Y 16.498 Z 25.277
+Grid space : 0.375
+Exhaustiveness: 24
+CPU: 0
+Verbosity: 1
+
+Computing Vina grid ... done.
+Performing docking (random seed: -1310877408) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -9.757          0          0
+   2       -9.415      1.072      1.757
+   3       -9.311       1.39      2.147
+   4       -9.125      2.044      2.614
+   5       -8.291      2.631      3.696
+   6       -8.139      3.636      5.307
+   7       -7.893      1.802       2.36
+   8       -7.732      2.134      3.047

@@ -1,0 +1,430 @@
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  START  Processing Boltz run folder
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         RUN:  p10721kd_b49_d816h_3g0f-fcad0be39bc4
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         IN:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         CIF_ROOT: /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         BOLTZ_ROOT: /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OUT:  /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         COFACTOR_AWARE: False (policy=auto_from_yaml_non_target_ligands, non_target_ligands=0)
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         NOTE: [BOLTZ POSE] score_only_* = Vina score-only on original Boltz pose
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         NOTE: [VINA REDOCK] docking_* = Vina redocking best pose
+2026-03-12T15:14:20.622-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 1/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0.cif
+
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  ============================================================
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0.cif
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0/
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:14:20.679-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:14:20.681-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:14:20.710-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.03s)
+2026-03-12T15:14:20.711-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:14:20.711-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:14:20.718-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:14:20.718-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:14:21.040-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: pdb4amber  rc=0  dt=0.26s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:21.075-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: cpptraj_prepareforleap  rc=0  dt=0.03s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:21.184-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:21.355-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            OpenMM platform: CUDA
+2026-03-12T15:14:22.607-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.89s)
+2026-03-12T15:14:22.607-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:14:22.621-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:14:22.621-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:14:23.254-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: mk_prepare_ligand  rc=0  dt=0.63s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:23.254-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.63s)
+2026-03-12T15:14:23.254-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:14:23.254-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000528 Å  (OK)  (dt=0.00s)
+2026-03-12T15:14:23.254-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:14:24.575-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Wrote: receptor.pdbqt  (dt=1.32s)
+2026-03-12T15:14:24.576-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:14:24.576-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Wrote: vina_config.txt  center=(-11.814,5.116,-1.521)  size=(22.339,17.398,24.529)  (dt=0.00s)
+2026-03-12T15:14:24.576-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:14:25.105-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:25.105-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Score-only affinity: -8.260 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.53s)
+2026-03-12T15:14:25.105-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:14:28.854-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Ran: vina_docking  rc=0  dt=3.75s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_0
+2026-03-12T15:14:28.854-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7            Best docked affinity: -9.229 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.75s)
+2026-03-12T15:14:28.854-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.260 kcal/mol; [VINA REDOCK] best_dock=-9.229 kcal/mol; Δ(dock - score_only)=-0.969 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:14:28.854-07:00  run_id=56131e28-b337-4bbd-ba55-30859c464eb7  DONE   status=ok  score_only=-8.26  docking=-9.229
+-9.229
+2026-03-12T15:14:28.961-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.34s  docking=-9.229  score_only=-8.260  retained_cofactors=[]
+2026-03-12T15:14:28.961-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 2/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1.cif
+
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  ============================================================
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1.cif
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1/
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:14:29.016-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:14:29.019-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:14:29.380-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.36s)
+2026-03-12T15:14:29.380-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:14:29.380-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:14:29.386-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:14:29.387-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:14:29.744-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: pdb4amber  rc=0  dt=0.29s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:29.776-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: cpptraj_prepareforleap  rc=0  dt=0.03s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:29.884-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:30.055-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            OpenMM platform: CUDA
+2026-03-12T15:14:30.729-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.34s)
+2026-03-12T15:14:30.729-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:14:30.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:14:30.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:14:31.381-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: mk_prepare_ligand  rc=0  dt=0.64s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:31.381-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.64s)
+2026-03-12T15:14:31.381-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:14:31.381-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000544 Å  (OK)  (dt=0.00s)
+2026-03-12T15:14:31.381-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:14:32.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Wrote: receptor.pdbqt  (dt=1.36s)
+2026-03-12T15:14:32.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:14:32.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Wrote: vina_config.txt  center=(-6.402,-10.841,4.675)  size=(22.038,22.392,22.427)  (dt=0.00s)
+2026-03-12T15:14:32.743-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:14:33.276-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:33.276-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Score-only affinity: -8.189 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.53s)
+2026-03-12T15:14:33.276-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:14:36.904-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Ran: vina_docking  rc=0  dt=3.63s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_1
+2026-03-12T15:14:36.905-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a            Best docked affinity: -9.477 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.63s)
+2026-03-12T15:14:36.905-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.189 kcal/mol; [VINA REDOCK] best_dock=-9.477 kcal/mol; Δ(dock - score_only)=-1.288 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:14:36.905-07:00  run_id=7de807fc-5976-49e1-95b0-2745fb06cc5a  DONE   status=ok  score_only=-8.189  docking=-9.477
+-9.477
+2026-03-12T15:14:36.995-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.03s  docking=-9.477  score_only=-8.189  retained_cofactors=[]
+2026-03-12T15:14:36.995-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 3/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2.cif
+
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  ============================================================
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2.cif
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2/
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:14:37.051-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:14:37.054-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:14:37.346-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.29s)
+2026-03-12T15:14:37.346-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:14:37.346-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:14:37.353-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:14:37.353-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:14:37.774-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: pdb4amber  rc=0  dt=0.31s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:37.810-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: cpptraj_prepareforleap  rc=0  dt=0.04s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:37.920-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:38.096-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            OpenMM platform: CUDA
+2026-03-12T15:14:38.770-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.42s)
+2026-03-12T15:14:38.770-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:14:38.783-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:14:38.783-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:14:39.397-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: mk_prepare_ligand  rc=0  dt=0.61s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:39.397-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.61s)
+2026-03-12T15:14:39.397-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:14:39.398-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000509 Å  (OK)  (dt=0.00s)
+2026-03-12T15:14:39.398-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:14:40.722-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Wrote: receptor.pdbqt  (dt=1.32s)
+2026-03-12T15:14:40.722-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:14:40.723-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Wrote: vina_config.txt  center=(-6.280,10.129,-7.645)  size=(18.382,16.698,27.607)  (dt=0.00s)
+2026-03-12T15:14:40.723-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:14:41.217-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: vina_score_only  rc=0  dt=0.49s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:41.217-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Score-only affinity: -8.320 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.49s)
+2026-03-12T15:14:41.217-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:14:45.055-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Ran: vina_docking  rc=0  dt=3.84s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_2
+2026-03-12T15:14:45.055-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed            Best docked affinity: -9.607 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.84s)
+2026-03-12T15:14:45.055-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.320 kcal/mol; [VINA REDOCK] best_dock=-9.607 kcal/mol; Δ(dock - score_only)=-1.287 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:14:45.055-07:00  run_id=9536f5b8-ed5a-4fb3-9d65-6042b08f36ed  DONE   status=ok  score_only=-8.32  docking=-9.607
+-9.607
+2026-03-12T15:14:45.162-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.17s  docking=-9.607  score_only=-8.320  retained_cofactors=[]
+2026-03-12T15:14:45.162-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 4/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3.cif
+
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  ============================================================
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3.cif
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3/
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:14:45.216-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:14:45.218-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:14:45.906-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.69s)
+2026-03-12T15:14:45.906-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:14:45.906-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:14:45.913-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:14:45.913-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:14:46.296-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:46.344-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: cpptraj_prepareforleap  rc=0  dt=0.05s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:46.448-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: tleap  rc=0  dt=0.10s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:46.617-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            OpenMM platform: CUDA
+2026-03-12T15:14:47.298-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.39s)
+2026-03-12T15:14:47.298-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:14:47.311-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:14:47.311-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:14:47.957-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: mk_prepare_ligand  rc=0  dt=0.65s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:47.957-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.65s)
+2026-03-12T15:14:47.957-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:14:47.957-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000535 Å  (OK)  (dt=0.00s)
+2026-03-12T15:14:47.957-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:14:49.249-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Wrote: receptor.pdbqt  (dt=1.29s)
+2026-03-12T15:14:49.250-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:14:49.250-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Wrote: vina_config.txt  center=(-4.822,12.185,4.220)  size=(24.977,18.895,21.230)  (dt=0.00s)
+2026-03-12T15:14:49.250-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:14:49.776-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:49.777-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Score-only affinity: -8.293 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.53s)
+2026-03-12T15:14:49.777-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:14:53.672-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Ran: vina_docking  rc=0  dt=3.90s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_3
+2026-03-12T15:14:53.672-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a            Best docked affinity: -9.503 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.90s)
+2026-03-12T15:14:53.672-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.293 kcal/mol; [VINA REDOCK] best_dock=-9.503 kcal/mol; Δ(dock - score_only)=-1.210 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:14:53.673-07:00  run_id=fe9fa9ab-201c-4d44-b926-9d7445484b2a  DONE   status=ok  score_only=-8.293  docking=-9.503
+-9.503
+2026-03-12T15:14:53.763-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.60s  docking=-9.503  score_only=-8.293  retained_cofactors=[]
+2026-03-12T15:14:53.763-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 5/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4.cif
+
+2026-03-12T15:14:53.819-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  ============================================================
+2026-03-12T15:14:53.819-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:14:53.819-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4.cif
+2026-03-12T15:14:53.819-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4/
+2026-03-12T15:14:53.820-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:14:53.820-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:14:53.820-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:14:53.820-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:14:53.822-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:14:54.132-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.31s)
+2026-03-12T15:14:54.132-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:14:54.132-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:14:54.138-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:14:54.138-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:14:54.528-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:14:54.571-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: cpptraj_prepareforleap  rc=0  dt=0.04s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:14:54.680-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:14:54.854-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            OpenMM platform: CUDA
+2026-03-12T15:14:55.465-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.33s)
+2026-03-12T15:14:55.465-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:14:55.478-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:14:55.478-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:14:56.130-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: mk_prepare_ligand  rc=0  dt=0.65s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:14:56.130-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.65s)
+2026-03-12T15:14:56.130-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:14:56.131-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000477 Å  (OK)  (dt=0.00s)
+2026-03-12T15:14:56.131-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:14:57.429-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Wrote: receptor.pdbqt  (dt=1.30s)
+2026-03-12T15:14:57.429-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:14:57.429-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Wrote: vina_config.txt  center=(-4.859,7.388,8.160)  size=(20.275,22.040,22.627)  (dt=0.00s)
+2026-03-12T15:14:57.429-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:14:57.952-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: vina_score_only  rc=0  dt=0.52s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:14:57.952-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Score-only affinity: -8.078 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.52s)
+2026-03-12T15:14:57.952-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:01.593-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Ran: vina_docking  rc=0  dt=3.64s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_4
+2026-03-12T15:15:01.593-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9            Best docked affinity: -9.126 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.64s)
+2026-03-12T15:15:01.593-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.078 kcal/mol; [VINA REDOCK] best_dock=-9.126 kcal/mol; Δ(dock - score_only)=-1.048 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:01.593-07:00  run_id=95ba72f6-3a96-45fc-a837-63c1c2b560e9  DONE   status=ok  score_only=-8.078  docking=-9.126
+-9.126
+2026-03-12T15:15:01.703-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=7.94s  docking=-9.126  score_only=-8.078  retained_cofactors=[]
+2026-03-12T15:15:01.703-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 6/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5.cif
+
+2026-03-12T15:15:01.759-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  ============================================================
+2026-03-12T15:15:01.759-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:15:01.759-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5.cif
+2026-03-12T15:15:01.760-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5/
+2026-03-12T15:15:01.760-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:15:01.760-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:15:01.760-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:15:01.760-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:15:01.762-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:15:01.812-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.05s)
+2026-03-12T15:15:01.813-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:15:01.813-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:15:01.820-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:15:01.820-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:15:02.198-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:02.246-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: cpptraj_prepareforleap  rc=0  dt=0.05s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:02.356-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:02.533-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            OpenMM platform: CUDA
+2026-03-12T15:15:03.192-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.37s)
+2026-03-12T15:15:03.193-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:15:03.205-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:15:03.205-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:15:03.863-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: mk_prepare_ligand  rc=0  dt=0.66s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:03.863-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.66s)
+2026-03-12T15:15:03.863-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:15:03.864-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000521 Å  (OK)  (dt=0.00s)
+2026-03-12T15:15:03.864-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:15:05.157-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Wrote: receptor.pdbqt  (dt=1.29s)
+2026-03-12T15:15:05.157-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:15:05.157-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Wrote: vina_config.txt  center=(-11.753,2.759,-0.896)  size=(20.501,21.930,24.115)  (dt=0.00s)
+2026-03-12T15:15:05.157-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:15:05.692-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:05.692-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Score-only affinity: -7.967 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.54s)
+2026-03-12T15:15:05.692-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:09.432-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Ran: vina_docking  rc=0  dt=3.74s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_5
+2026-03-12T15:15:09.432-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b            Best docked affinity: -9.303 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.74s)
+2026-03-12T15:15:09.433-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-7.967 kcal/mol; [VINA REDOCK] best_dock=-9.303 kcal/mol; Δ(dock - score_only)=-1.336 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:09.433-07:00  run_id=0c7f3cd4-a66c-411f-8c08-20e5b3503d2b  DONE   status=ok  score_only=-7.967  docking=-9.303
+-9.303
+2026-03-12T15:15:09.532-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=7.83s  docking=-9.303  score_only=-7.967  retained_cofactors=[]
+2026-03-12T15:15:09.532-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 7/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6.cif
+
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  ============================================================
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6.cif
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6/
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:15:09.586-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:15:09.589-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:15:09.929-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.34s)
+2026-03-12T15:15:09.929-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:15:09.930-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:15:09.937-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:15:09.937-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:15:10.336-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:10.379-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: cpptraj_prepareforleap  rc=0  dt=0.04s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:10.487-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:10.658-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            OpenMM platform: CUDA
+2026-03-12T15:15:11.296-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.36s)
+2026-03-12T15:15:11.297-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:15:11.309-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:15:11.309-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:15:11.931-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: mk_prepare_ligand  rc=0  dt=0.62s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:11.931-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.62s)
+2026-03-12T15:15:11.931-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:15:11.932-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000460 Å  (OK)  (dt=0.00s)
+2026-03-12T15:15:11.932-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:15:13.273-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Wrote: receptor.pdbqt  (dt=1.34s)
+2026-03-12T15:15:13.273-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:15:13.274-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Wrote: vina_config.txt  center=(-3.856,-10.805,4.575)  size=(24.523,16.224,24.645)  (dt=0.00s)
+2026-03-12T15:15:13.274-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:15:13.784-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: vina_score_only  rc=0  dt=0.51s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:13.784-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Score-only affinity: -8.622 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.51s)
+2026-03-12T15:15:13.785-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:17.712-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Ran: vina_docking  rc=0  dt=3.93s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_6
+2026-03-12T15:15:17.712-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931            Best docked affinity: -9.696 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.93s)
+2026-03-12T15:15:17.712-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.622 kcal/mol; [VINA REDOCK] best_dock=-9.696 kcal/mol; Δ(dock - score_only)=-1.074 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:17.712-07:00  run_id=b8b5632e-0a68-4226-884e-f929fe97a931  DONE   status=ok  score_only=-8.622  docking=-9.696
+-9.696
+2026-03-12T15:15:17.840-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.31s  docking=-9.696  score_only=-8.622  retained_cofactors=[]
+2026-03-12T15:15:17.840-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 8/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7.cif
+
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  ============================================================
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7.cif
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7/
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:15:17.897-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:15:17.900-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:15:18.006-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.11s)
+2026-03-12T15:15:18.007-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:15:18.007-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:15:18.014-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:15:18.014-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:15:18.380-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:18.402-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: cpptraj_prepareforleap  rc=0  dt=0.02s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:18.516-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:18.714-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            OpenMM platform: CUDA
+2026-03-12T15:15:19.275-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.26s)
+2026-03-12T15:15:19.275-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:15:19.288-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:15:19.288-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:15:19.991-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: mk_prepare_ligand  rc=0  dt=0.70s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:19.992-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.70s)
+2026-03-12T15:15:19.992-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:15:19.992-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000534 Å  (OK)  (dt=0.00s)
+2026-03-12T15:15:19.992-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:15:21.332-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Wrote: receptor.pdbqt  (dt=1.34s)
+2026-03-12T15:15:21.332-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:15:21.333-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Wrote: vina_config.txt  center=(-12.471,3.461,4.524)  size=(18.663,19.347,25.459)  (dt=0.00s)
+2026-03-12T15:15:21.333-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:15:21.865-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:21.865-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Score-only affinity: -8.122 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.53s)
+2026-03-12T15:15:21.866-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:25.824-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Ran: vina_docking  rc=0  dt=3.96s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_7
+2026-03-12T15:15:25.825-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da            Best docked affinity: -9.338 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.96s)
+2026-03-12T15:15:25.825-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.122 kcal/mol; [VINA REDOCK] best_dock=-9.338 kcal/mol; Δ(dock - score_only)=-1.216 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:25.825-07:00  run_id=c62cb827-f73e-4dfc-83d1-ec0f574830da  DONE   status=ok  score_only=-8.122  docking=-9.338
+-9.338
+2026-03-12T15:15:25.915-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.07s  docking=-9.338  score_only=-8.122  retained_cofactors=[]
+2026-03-12T15:15:25.915-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 9/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8.cif
+
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  ============================================================
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8.cif
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8/
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:15:25.970-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:15:25.973-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:15:26.020-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.05s)
+2026-03-12T15:15:26.020-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:15:26.020-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:15:26.027-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:15:26.027-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:15:26.376-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: pdb4amber  rc=0  dt=0.26s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:26.418-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: cpptraj_prepareforleap  rc=0  dt=0.04s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:26.524-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: tleap  rc=0  dt=0.10s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:26.693-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            OpenMM platform: CUDA
+2026-03-12T15:15:27.398-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.37s)
+2026-03-12T15:15:27.398-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:15:27.411-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:15:27.411-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:15:28.013-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: mk_prepare_ligand  rc=0  dt=0.60s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:28.014-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.60s)
+2026-03-12T15:15:28.014-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:15:28.014-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000503 Å  (OK)  (dt=0.00s)
+2026-03-12T15:15:28.014-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:15:29.308-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Wrote: receptor.pdbqt  (dt=1.29s)
+2026-03-12T15:15:29.308-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:15:29.308-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Wrote: vina_config.txt  center=(5.723,-6.543,-12.598)  size=(25.007,20.990,17.465)  (dt=0.00s)
+2026-03-12T15:15:29.308-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:15:29.813-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: vina_score_only  rc=0  dt=0.50s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:29.813-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Score-only affinity: -8.209 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.50s)
+2026-03-12T15:15:29.813-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:33.809-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Ran: vina_docking  rc=0  dt=4.00s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_8
+2026-03-12T15:15:33.809-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c            Best docked affinity: -9.422 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=4.00s)
+2026-03-12T15:15:33.809-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.209 kcal/mol; [VINA REDOCK] best_dock=-9.422 kcal/mol; Δ(dock - score_only)=-1.213 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:33.809-07:00  run_id=22d35f00-a9e2-4be4-8d5c-ff540e53368c  DONE   status=ok  score_only=-8.209  docking=-9.422
+-9.422
+2026-03-12T15:15:33.918-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.00s  docking=-9.422  score_only=-8.209  retained_cofactors=[]
+2026-03-12T15:15:33.919-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  CIF 10/10  p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9.cif
+
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  ============================================================
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  START  Scoring 1 CIF with Vina (score-only + docking)
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         CIF:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/predictions/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9.cif
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         OUT:   /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9/
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         PLAN:  CIF parse → receptor prep/minimize → ligand build → Meeko → pose RMSD guard → Vina score-only → Vina docking
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         VINA:  /home/joethomas/Documents/Github/autodockVinaRMSD/autodockvina/vina_1.2.7_linux_x86_64
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         NOTE:  [BOLTZ POSE] Score-only = score the original Boltz ligand pose (ligand does NOT move)
+2026-03-12T15:15:33.973-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7         NOTE:  [VINA REDOCK] Docking = Vina searches new poses (ligand CAN move)
+2026-03-12T15:15:33.976-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 1/10 Parse CIF: Read Boltz mmCIF and extract receptor + ligand coordinates
+2026-03-12T15:15:34.305-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Found ligand: B49 (29 atoms); polymer entities: 1  (dt=0.33s)
+2026-03-12T15:15:34.306-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  COFACTOR_AWARE enabled=False retained_comp_ids=[]
+2026-03-12T15:15:34.306-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 2/10 Receptor PDB: Write polymer-only receptor structure (cofactors merged later when cofactor-aware is enabled)
+2026-03-12T15:15:34.312-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Wrote: receptor.pdb (211,988 bytes)  (dt=0.01s)
+2026-03-12T15:15:34.313-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 3/10 Receptor minimization: pdb4amber → cpptraj prepareforleap → tleap → OpenMM restrained minimization
+2026-03-12T15:15:34.692-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: pdb4amber  rc=0  dt=0.30s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:34.725-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: cpptraj_prepareforleap  rc=0  dt=0.03s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:34.832-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: tleap  rc=0  dt=0.11s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:35.021-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            OpenMM platform: CUDA
+2026-03-12T15:15:35.631-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Wrote: receptor_tleap.pdb; receptor.prmtop; receptor.inpcrd; receptor_tleap_minimized.pdb  (dt=1.32s)
+2026-03-12T15:15:35.631-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 4/10 Ligand build: Build correct ligand chemistry and keep the Boltz pose coordinates
+2026-03-12T15:15:35.644-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Mode: CCD_NATIVE. Chemistry source: CCD (Boltz YAML). Wrote: ligand.sdf and ligand_ccd_id.txt  (dt=0.01s)
+2026-03-12T15:15:35.644-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 5/10 Meeko ligand: Convert ligand.sdf → ligand.pdbqt (charges + torsions)
+2026-03-12T15:15:36.261-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: mk_prepare_ligand  rc=0  dt=0.62s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:36.261-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Charge model: gasteiger. Wrote: ligand.pdbqt  (dt=0.62s)
+2026-03-12T15:15:36.261-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 6/10 [BOLTZ POSE] Pose RMSD guard: Confirm ligand.pdbqt still matches the Boltz pose
+2026-03-12T15:15:36.262-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            RMSD(cif→rdkit)=0.000000 Å; RMSD(rdkit→pdbqt)=0.000476 Å  (OK)  (dt=0.00s)
+2026-03-12T15:15:36.262-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 7/10 Meeko receptor: Convert receptor PDB (polymer or polymer+cofactors) → rigid receptor.pdbqt
+2026-03-12T15:15:37.593-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Wrote: receptor.pdbqt  (dt=1.33s)
+2026-03-12T15:15:37.593-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 8/10 Vina config: Write box + docking parameters
+2026-03-12T15:15:37.593-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Wrote: vina_config.txt  center=(-7.228,-2.779,-11.509)  size=(21.333,21.547,23.569)  (dt=0.00s)
+2026-03-12T15:15:37.593-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 9/10 [BOLTZ POSE] Vina score-only: Score the original Boltz pose (ligand does NOT move)
+2026-03-12T15:15:38.126-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: vina_score_only  rc=0  dt=0.53s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:38.126-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Score-only affinity: -8.504 kcal/mol. Wrote: score_only_affinity_kcal_per_mol.txt  (dt=0.53s)
+2026-03-12T15:15:38.126-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  STEP 10/10 [VINA REDOCK] Vina docking: Search new poses for comparison (writes docked.pdbqt)
+2026-03-12T15:15:41.822-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Ran: vina_docking  rc=0  dt=3.70s  cwd=/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_d816h_3g0f-fcad0be39bc4/vina_analysis/p10721kd_b49_d816h_3g0f-fcad0be39bc4/p10721kd_b49_d816h_3g0f-fcad0be39bc4_model_9
+2026-03-12T15:15:41.823-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7            Best docked affinity: -9.491 kcal/mol. Wrote: docking_affinity_kcal_per_mol.txt  (dt=3.70s)
+2026-03-12T15:15:41.823-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  DIRECTOR SUMMARY: [BOLTZ POSE] score_only=-8.504 kcal/mol; [VINA REDOCK] best_dock=-9.491 kcal/mol; Δ(dock - score_only)=-0.987 kcal/mol. Vina redocking found a more favorable pose than the Boltz pose; Vina prefers a different pose.
+2026-03-12T15:15:41.823-07:00  run_id=21119140-31b3-4651-92c9-51629d0d03b7  DONE   status=ok  score_only=-8.504  docking=-9.491
+-9.491
+2026-03-12T15:15:41.939-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239         OK  dt=8.02s  docking=-9.491  score_only=-8.504  retained_cofactors=[]
+2026-03-12T15:15:41.942-07:00  run_id=7b3d81f14bcf4ca2aecdcd25860c2239  DONE  wrote per_cif_affinities.tsv, run_affinity_summary.tsv, batch_manifest.tsv, batch_results.tsv, batch_failures.tsv, batch_summary.json

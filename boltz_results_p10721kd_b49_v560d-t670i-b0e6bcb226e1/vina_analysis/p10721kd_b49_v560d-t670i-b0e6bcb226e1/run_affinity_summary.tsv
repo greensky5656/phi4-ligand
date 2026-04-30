@@ -1,0 +1,2 @@
+boltz_run	ligand_comp_id	n_models	vina_docking_affinity_min_kcal_per_mol	vina_docking_affinity_mean_kcal_per_mol	vina_docking_affinity_median_kcal_per_mol	vina_docking_affinity_std_kcal_per_mol	vina_score_only_affinity_min_kcal_per_mol	vina_score_only_affinity_mean_kcal_per_mol	vina_score_only_affinity_median_kcal_per_mol	vina_score_only_affinity_std_kcal_per_mol
+p10721kd_b49_v560d-t670i-b0e6bcb226e1	B49	10	-9.987	-9.707	-9.678	0.190	-8.658	-8.421	-8.456	0.217

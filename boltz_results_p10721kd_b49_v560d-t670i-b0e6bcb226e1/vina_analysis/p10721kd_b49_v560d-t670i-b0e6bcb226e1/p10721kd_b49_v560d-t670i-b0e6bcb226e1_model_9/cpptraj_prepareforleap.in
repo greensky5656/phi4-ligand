@@ -1,0 +1,4 @@
+parm receptor_pdb4amber.pdb
+loadcrd receptor_pdb4amber.pdb name edited
+prepareforleap crdset edited name from_prepareforleap pdbout receptor_prepareforleap.pdb noh
+go

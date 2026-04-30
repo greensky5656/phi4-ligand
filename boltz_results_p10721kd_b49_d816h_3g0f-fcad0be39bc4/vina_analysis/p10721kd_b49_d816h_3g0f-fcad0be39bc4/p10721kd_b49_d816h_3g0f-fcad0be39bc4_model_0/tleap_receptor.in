@@ -1,0 +1,6 @@
+source leaprc.protein.ff14SB
+set default PBradii mbondi2
+mol = loadpdb receptor_prepareforleap.pdb
+savepdb mol receptor_tleap.pdb
+saveamberparm mol receptor.prmtop receptor.inpcrd
+quit

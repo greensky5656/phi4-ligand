@@ -1,0 +1,21 @@
+{
+    "affinity_pred_value": -1.596872329711914,
+    "affinity_pred_value_unit": "log10(IC50_uM)",
+    "affinity_ic50_um": 0.025300416477843115,
+    "affinity_ic50_nm": 25.300416477843115,
+    "affinity_pkd_approx": 7.596872329711914,
+    "affinity_dg_kcal_mol_approx": -10.35879622503826,
+    "affinity_probability_binary": 0.6624130606651306,
+    "affinity_pred_value1": -0.6292471885681152,
+    "affinity_ic50_um1": 0.2348295854481704,
+    "affinity_ic50_nm1": 234.8295854481704,
+    "affinity_pkd_approx1": 6.629247188568115,
+    "affinity_dg_kcal_mol_approx1": -9.039380651851628,
+    "affinity_probability_binary1": 0.6438685059547424,
+    "affinity_pred_value2": -0.9429572224617004,
+    "affinity_ic50_um2": 0.1140362106467613,
+    "affinity_ic50_nm2": 114.03621064676129,
+    "affinity_pkd_approx2": 6.9429572224617,
+    "affinity_dg_kcal_mol_approx2": -9.467143311774691,
+    "affinity_probability_binary2": 0.6809576153755188
+}

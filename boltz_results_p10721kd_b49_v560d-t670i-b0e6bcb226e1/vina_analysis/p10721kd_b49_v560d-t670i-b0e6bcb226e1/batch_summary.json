@@ -1,0 +1,15 @@
+{
+  "auto_ligand_routing": false,
+  "boltz_run": "p10721kd_b49_v560d-t670i-b0e6bcb226e1",
+  "boltz_yaml": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1.yaml",
+  "cofactor_aware_effective": false,
+  "cofactor_aware_policy": "auto_from_yaml_non_target_ligands",
+  "cofactor_non_target_ligand_count": 0,
+  "failure_codes": {},
+  "n_cifs_total": 10,
+  "n_failed": 0,
+  "n_ok": 10,
+  "n_preflight_run": 10,
+  "n_preflight_skip": 0,
+  "run_id": "63583fd90b774721ac5aaaddfd39415b"
+}

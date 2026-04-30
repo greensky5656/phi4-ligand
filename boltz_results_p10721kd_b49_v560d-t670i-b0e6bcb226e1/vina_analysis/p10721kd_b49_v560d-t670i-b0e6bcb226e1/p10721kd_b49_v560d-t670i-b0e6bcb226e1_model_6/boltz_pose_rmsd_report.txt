@@ -1,0 +1,2 @@
+cif_to_rdkit_rmsd_A	0.000000
+rdkit_to_pdbqt_rmsd_A	0.000508

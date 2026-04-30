@@ -1,0 +1,11 @@
+Selected residues: 63
+Selected atoms   : 661
+Cap atoms        : 156
+Capping         : on
+Charges        : protein=3, ligand=0, complex=3
+xTB solvent    : ALPB water
+Model note     : relative local interaction score, not a binding free energy
+E_complex: -1003728.21 kcal/mol
+E_protein: -945572.19 kcal/mol
+E_ligand : -58082.20 kcal/mol
+Score    : -73.83 kcal/mol

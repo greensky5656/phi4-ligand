@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "US-align",
+    "version": "1.0"
+  },
+  "reference": {
+    "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_3G0E.pdb"
+  },
+  "minmax": {
+    "min": 0.8969,
+    "max": 0.9322
+  },
+  "targets": [
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_0.cif",
+      "tm_score": 0.9052
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_1.cif",
+      "tm_score": 0.9167
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_2.cif",
+      "tm_score": 0.9236
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_3.cif",
+      "tm_score": 0.9078
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_4.cif",
+      "tm_score": 0.9322
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_5.cif",
+      "tm_score": 0.9137
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_6.cif",
+      "tm_score": 0.9045
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_7.cif",
+      "tm_score": 0.9057
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_8.cif",
+      "tm_score": 0.8969
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_9.cif",
+      "tm_score": 0.9128
+    }
+  ]
+}

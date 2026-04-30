@@ -1,0 +1,13 @@
+{
+  "boltz_run": "p10721kd_b49_v560d-t670i-b0e6bcb226e1",
+  "ligand_comp_id": "B49",
+  "n_models": 10,
+  "vina_docking_affinity_mean_kcal_per_mol": -9.707,
+  "vina_docking_affinity_median_kcal_per_mol": -9.678,
+  "vina_docking_affinity_min_kcal_per_mol": -9.987,
+  "vina_docking_affinity_std_kcal_per_mol": 0.19,
+  "vina_score_only_affinity_mean_kcal_per_mol": -8.421,
+  "vina_score_only_affinity_median_kcal_per_mol": -8.456,
+  "vina_score_only_affinity_min_kcal_per_mol": -8.658,
+  "vina_score_only_affinity_std_kcal_per_mol": 0.217
+}

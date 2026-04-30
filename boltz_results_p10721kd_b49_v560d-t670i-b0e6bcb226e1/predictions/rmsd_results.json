@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "mdanalysis_rmsd.py",
+    "version": null,
+    "command": "/home/joethomas/Documents/Github/b1-b4/boltzbase/RMSD/mdanalysis_rmsd.py"
+  },
+  "params": {
+    "protein_mode": "ca",
+    "alignment": "sequence_all_chains",
+    "ligand_resname": "B49",
+    "ligand_smiles": null,
+    "ligand_sdf": null,
+    "smiles_pick_best": false,
+    "smiles_sim_threshold": null
+  },
+  "reference": {
+    "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_3G0E.pdb"
+  },
+  "minmax": {
+    "pruned_rmsd": {
+      "min": 2.6332,
+      "max": 4.3781
+    },
+    "pruned_pairs": {
+      "min": 329,
+      "max": 329
+    }
+  },
+  "targets": [
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_0.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 5.5862,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 4.2924,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.8725,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.8725
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_1.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 4.8339,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 3.8231,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 1.2405,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 1.2405
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_2.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 2.9061,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 2.6332,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.6866,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.6866
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_3.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 3.7931,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 3.2059,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.93,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.93
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_4.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 3.5207,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 2.876,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.4732,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.4732
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_5.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 5.1278,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 3.89,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 1.0165,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 1.0165
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_6.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 5.3969,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 4.0392,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.9049,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.9049
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_7.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 5.5859,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 4.2676,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.8004,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.8004
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_8.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 5.6673,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 4.3781,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 1.0938,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 1.0938
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/predictions/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_9.cif",
+      "protein": {
+        "all_pairs": {
+          "rmsd": 4.5247,
+          "pairs": 332
+        },
+        "pruned": {
+          "rmsd": 3.6577,
+          "pairs": 329
+        }
+      },
+      "ligand": {
+        "primary": 0.9347,
+        "primary_pairs": 22,
+        "variants": {},
+        "pairwise": [
+          {
+            "ref": "B49 9000",
+            "mov": "B49 1",
+            "rmsd": 0.9347
+          }
+        ]
+      }
+    }
+  ],
+  "ligandminmax": {
+    "B49 9000 vs B49 1": {
+      "min": 0.4732,
+      "max": 1.2405
+    }
+  }
+}

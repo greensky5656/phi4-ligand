@@ -1,0 +1,13 @@
+receptor = /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/vina_analysis/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_5/receptor.pdbqt
+ligand = /home/joethomas/Documents/Github/b1-b4/boltzbase/boltz_results_p10721kd_b49_v560d-t670i-b0e6bcb226e1/vina_analysis/p10721kd_b49_v560d-t670i-b0e6bcb226e1/p10721kd_b49_v560d-t670i-b0e6bcb226e1_model_5/ligand.pdbqt
+
+center_x = 10.756
+center_y = -5.636
+center_z = -2.334
+
+size_x = 25.240
+size_y = 17.708
+size_z = 22.345
+
+exhaustiveness = 24
+num_modes = 9
