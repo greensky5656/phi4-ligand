@@ -26,7 +26,13 @@ Options:
   --cap                           Cap boxed residue cuts (default: on)
   --no-cap                        Disable capping for boxed residue cuts
   --basis NAME                    Basis for non-xTB methods (default: 6-31g*)
-  --interaction-scale FLOAT       Compression factor for the dG estimate (default: 0.35)
+  --interaction-scale FLOAT       Compression factor for the dG estimate (default: 0.33)
+  --solvent-correction-scale FLOAT
+                                  Scale for the ALPB solvent correction term (default: 0.33)
+  --ligand-strain-scale FLOAT     Scale for ligand strain correction (default: 1.0)
+  --ligand-conformers INT         Free-ligand conformers for strain correction (default: 0)
+  --calibration-slope FLOAT       Linear calibration slope (default: 1.0)
+  --calibration-offset FLOAT      Linear calibration offset in kcal/mol (default: 0.0)
   --entropy-penalty FLOAT         Explicit entropy penalty in kcal/mol
   --entropy-base FLOAT            Base entropy penalty for auto mode (default: 6.0)
   --entropy-per-rotor FLOAT       Added entropy penalty per rotatable bond (default: 0.8)
@@ -53,7 +59,12 @@ solvent="water"
 solvent_state=""
 cap_mode="on"
 basis="6-31g*"
-interaction_scale="0.35"
+interaction_scale="0.33"
+solvent_correction_scale="0.33"
+ligand_strain_scale="1.0"
+ligand_conformers="0"
+calibration_slope="1.0"
+calibration_offset="0.0"
 entropy_penalty=""
 entropy_base="6.0"
 entropy_per_rotor="0.8"
@@ -120,6 +131,26 @@ while [[ $# -gt 0 ]]; do
       interaction_scale="$2"
       shift 2
       ;;
+    --solvent-correction-scale)
+      solvent_correction_scale="$2"
+      shift 2
+      ;;
+    --ligand-strain-scale)
+      ligand_strain_scale="$2"
+      shift 2
+      ;;
+    --ligand-conformers)
+      ligand_conformers="$2"
+      shift 2
+      ;;
+    --calibration-slope)
+      calibration_slope="$2"
+      shift 2
+      ;;
+    --calibration-offset)
+      calibration_offset="$2"
+      shift 2
+      ;;
     --entropy-penalty)
       entropy_penalty="$2"
       shift 2
@@ -166,6 +197,11 @@ cli_args=(
   --complex-charge "$complex_charge"
   --multiplicity "$multiplicity"
   --interaction-scale "$interaction_scale"
+  --solvent-correction-scale "$solvent_correction_scale"
+  --ligand-strain-scale "$ligand_strain_scale"
+  --ligand-conformers "$ligand_conformers"
+  --calibration-slope "$calibration_slope"
+  --calibration-offset-kcal-mol "$calibration_offset"
   --entropy-base-kcal-mol "$entropy_base"
   --entropy-per-rotor-kcal-mol "$entropy_per_rotor"
 )
