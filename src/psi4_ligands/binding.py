@@ -675,6 +675,7 @@ def _run_xtb_energy(
         uhf=max(multiplicity - 1, 0),
     )
     calc.set("verbosity", 0)
+    calc.set("max-iter", 1000)
     if solvent is not None:
         if solvent_state is None:
             calc.add("alpb-solvation", solvent)
