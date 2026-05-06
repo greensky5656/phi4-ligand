@@ -69,6 +69,16 @@ class BoxSelection:
 
 
 @dataclass(frozen=True)
+class BoxBounds:
+    x_min: float
+    x_max: float
+    y_min: float
+    y_max: float
+    z_min: float
+    z_max: float
+
+
+@dataclass(frozen=True)
 class BindingEnergyBreakdown:
     e_complex_hartree: float
     e_protein_hartree: float
@@ -109,6 +119,17 @@ def _residue_sort_key(residue) -> tuple:
     chain_id = residue.get_parent().id
     hetflag, resseq, icode = residue.get_id()
     return (chain_id, hetflag, resseq, icode, residue.resname)
+
+
+def _residue_ref_from_biopython(residue) -> ResidueRef:
+    hetflag, resseq, icode = residue.get_id()
+    return ResidueRef(
+        chain_id=residue.get_parent().id,
+        hetflag=hetflag,
+        resseq=resseq,
+        icode=icode,
+        resname=residue.resname,
+    )
 
 
 def _atomcoord_from_biopython(atom) -> AtomCoord:
@@ -283,12 +304,20 @@ def load_protein_coords(pdb_path: str) -> List[AtomCoord]:
     return coords_with_keys
 
 
-def select_protein_box(
-    pdb_path: str,
+def _ordered_residues(pdb_path: str):
+    parser = PDBParser(QUIET=True)
+    structure = parser.get_structure("protein", pdb_path)
+    return [
+        residue
+        for residue in sorted(structure.get_residues(), key=_residue_sort_key)
+        if list(residue.get_atoms())
+    ]
+
+
+def _box_bounds_from_ligand(
     ligand_coords: Sequence[AtomCoord],
     padding_angstroms: float,
-    cap_residues: bool = True,
-) -> BoxSelection:
+) -> BoxBounds:
     if padding_angstroms < 0:
         raise ValueError("Box padding must be non-negative")
     if not ligand_coords:
@@ -297,34 +326,22 @@ def select_protein_box(
     xs = [atom.x for atom in ligand_coords]
     ys = [atom.y for atom in ligand_coords]
     zs = [atom.z for atom in ligand_coords]
+    return BoxBounds(
+        x_min=min(xs) - padding_angstroms,
+        x_max=max(xs) + padding_angstroms,
+        y_min=min(ys) - padding_angstroms,
+        y_max=max(ys) + padding_angstroms,
+        z_min=min(zs) - padding_angstroms,
+        z_max=max(zs) + padding_angstroms,
+    )
 
-    x_min = min(xs) - padding_angstroms
-    x_max = max(xs) + padding_angstroms
-    y_min = min(ys) - padding_angstroms
-    y_max = max(ys) + padding_angstroms
-    z_min = min(zs) - padding_angstroms
-    z_max = max(zs) + padding_angstroms
 
-    parser = PDBParser(QUIET=True)
-    structure = parser.get_structure("protein", pdb_path)
-    ordered_residues = [
-        residue
-        for residue in sorted(structure.get_residues(), key=_residue_sort_key)
-        if list(residue.get_atoms())
-    ]
-
-    selected_indices: set[int] = set()
-    for index, residue in enumerate(ordered_residues):
-        for atom in residue.get_atoms():
-            x, y, z = atom.get_coord()
-            if (
-                x_min <= float(x) <= x_max
-                and y_min <= float(y) <= y_max
-                and z_min <= float(z) <= z_max
-            ):
-                selected_indices.add(index)
-                break
-
+def _complete_selection_from_indices(
+    ordered_residues,
+    selected_indices: set[int],
+    cap_residues: bool,
+    description: str,
+) -> BoxSelection:
     bridged_indices = set(selected_indices)
     for index in sorted(selected_indices):
         if index + 2 in selected_indices:
@@ -354,27 +371,125 @@ def select_protein_box(
             cap_atoms.extend(new_cap_atoms)
             selected_atoms.extend(new_cap_atoms)
 
-        hetflag, resseq, icode = residue.get_id()
-        selected_residues.append(
-            ResidueRef(
-                chain_id=residue.get_parent().id,
-                hetflag=hetflag,
-                resseq=resseq,
-                icode=icode,
-                resname=residue.resname,
-            )
-        )
+        selected_residues.append(_residue_ref_from_biopython(residue))
 
     if not selected_atoms:
-        raise ValueError(
-            f"No protein residues found within a {padding_angstroms:.3f} A box around the ligand"
-        )
+        raise ValueError(f"No protein residues found for {description}")
 
     return BoxSelection(
         residues=tuple(selected_residues),
         atoms=tuple(selected_atoms),
         cap_atoms=tuple(cap_atoms),
     )
+
+
+def select_protein_box_bounds(
+    pdb_path: str,
+    bounds: BoxBounds,
+    cap_residues: bool = True,
+) -> BoxSelection:
+    ordered_residues = _ordered_residues(pdb_path)
+
+    selected_indices: set[int] = set()
+    for index, residue in enumerate(ordered_residues):
+        for atom in residue.get_atoms():
+            x, y, z = atom.get_coord()
+            if (
+                bounds.x_min <= float(x) <= bounds.x_max
+                and bounds.y_min <= float(y) <= bounds.y_max
+                and bounds.z_min <= float(z) <= bounds.z_max
+            ):
+                selected_indices.add(index)
+                break
+
+    return _complete_selection_from_indices(
+        ordered_residues,
+        selected_indices,
+        cap_residues,
+        "configured box bounds",
+    )
+
+
+def select_protein_box(
+    pdb_path: str,
+    ligand_coords: Sequence[AtomCoord],
+    padding_angstroms: float,
+    cap_residues: bool = True,
+) -> BoxSelection:
+    bounds = _box_bounds_from_ligand(ligand_coords, padding_angstroms)
+    try:
+        return select_protein_box_bounds(pdb_path, bounds, cap_residues=cap_residues)
+    except ValueError as exc:
+        raise ValueError(
+            f"No protein residues found within a {padding_angstroms:.3f} A box around the ligand"
+        ) from exc
+
+
+def select_protein_contact_shell(
+    pdb_path: str,
+    ligand_coords: Sequence[AtomCoord],
+    cutoff_angstroms: float,
+    cap_residues: bool = True,
+) -> BoxSelection:
+    if cutoff_angstroms < 0:
+        raise ValueError("Contact shell cutoff must be non-negative")
+    if not ligand_coords:
+        raise ValueError("Ligand coordinates are required for contact-shell selection")
+
+    ordered_residues = _ordered_residues(pdb_path)
+    ligand_points = np.array([[atom.x, atom.y, atom.z] for atom in ligand_coords])
+    cutoff_squared = cutoff_angstroms * cutoff_angstroms
+
+    selected_indices: set[int] = set()
+    for index, residue in enumerate(ordered_residues):
+        for atom in residue.get_atoms():
+            atom_point = np.array(atom.get_coord(), dtype=float)
+            deltas = ligand_points - atom_point
+            if bool(np.any(np.sum(deltas * deltas, axis=1) <= cutoff_squared)):
+                selected_indices.add(index)
+                break
+
+    return _complete_selection_from_indices(
+        ordered_residues,
+        selected_indices,
+        cap_residues,
+        f"{cutoff_angstroms:.3f} A contact shell around the ligand",
+    )
+
+
+def psi4_refined_interaction_energy(
+    pdb_path: str,
+    ligand_coords: Sequence[AtomCoord],
+    method: str = "b3lyp",
+    basis: str = "6-31g*",
+    cutoff_angstroms: float = 3.5,
+    cap_residues: bool = True,
+    ligand_charge: int = 0,
+    multiplicity: int = 1,
+    threads: int = 1,
+) -> tuple[float, BoxSelection, int]:
+    shell = select_protein_contact_shell(
+        pdb_path,
+        ligand_coords,
+        cutoff_angstroms,
+        cap_residues=cap_residues,
+    )
+    protein_charge = infer_protein_fragment_charge(shell.residues, capped=cap_residues)
+    complex_charge = protein_charge + ligand_charge
+    _e_complex, _e_protein, _e_ligand, delta = binding_energy(
+        shell.atoms,
+        ligand_coords,
+        method=method,
+        basis=basis,
+        protein_charge=protein_charge,
+        ligand_charge=ligand_charge,
+        complex_charge=complex_charge,
+        multiplicity=multiplicity,
+        threads=threads,
+        xtb_alpb_solvent=None,
+        xtb_alpb_state=None,
+    )
+    return delta, shell, protein_charge
 
 
 def load_ligand_coords(sdf_path: str) -> List[AtomCoord]:

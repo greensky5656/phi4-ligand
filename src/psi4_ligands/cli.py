@@ -16,6 +16,7 @@ from .binding import (
     load_ligand_coords,
     load_protein_coords,
     normalize_xtb_alpb_solvent,
+    psi4_refined_interaction_energy,
     select_protein_box,
 )
 
@@ -62,6 +63,27 @@ def _build_parser() -> argparse.ArgumentParser:
         type=int,
         default=1,
         help="Backend threads (default: 1 for reproducibility)",
+    )
+    parser.add_argument(
+        "--psi4-refine",
+        action="store_true",
+        help="Also compute a gas-phase Psi4 interaction energy on a ligand-contact shell",
+    )
+    parser.add_argument(
+        "--psi4-refine-cutoff-angstroms",
+        type=float,
+        default=3.5,
+        help="Ligand-contact shell cutoff for Psi4 refinement (default: 3.5)",
+    )
+    parser.add_argument(
+        "--psi4-method",
+        default="b3lyp",
+        help="Psi4 method for refinement (default: b3lyp)",
+    )
+    parser.add_argument(
+        "--psi4-basis",
+        default="6-31g*",
+        help="Psi4 basis for refinement (default: 6-31g*)",
     )
     parser.add_argument(
         "--box-padding-angstroms",
@@ -221,6 +243,24 @@ def main(argv: list[str] | None = None) -> int:
         calibration_offset_kcal_mol=args.calibration_offset_kcal_mol,
     )
 
+    psi4_refine_delta = None
+    psi4_refine_shell = None
+    psi4_refine_protein_charge = None
+    if args.psi4_refine:
+        psi4_refine_delta, psi4_refine_shell, psi4_refine_protein_charge = (
+            psi4_refined_interaction_energy(
+                args.protein_pdb,
+                ligand_coords,
+                method=args.psi4_method,
+                basis=args.psi4_basis,
+                cutoff_angstroms=args.psi4_refine_cutoff_angstroms,
+                cap_residues=args.cap_box_residues,
+                ligand_charge=ligand_charge,
+                multiplicity=args.multiplicity,
+                threads=args.threads,
+            )
+        )
+
     if selected_residues is not None:
         print(f"Selected residues: {len(selected_residues)}")
         print(f"Selected atoms   : {len(protein_coords)}")
@@ -245,6 +285,17 @@ def main(argv: list[str] | None = None) -> int:
     print(f"dE_bind  : {terms.dE_bind_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
     print(f"dE_gas   : {terms.gas_dE_bind_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
     print(f"dG_solv  : {terms.solvent_correction_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
+    if psi4_refine_delta is not None and psi4_refine_shell is not None:
+        print(
+            "Psi4 refine: "
+            f"{args.psi4_method}/{args.psi4_basis}, gas phase, "
+            f"{args.psi4_refine_cutoff_angstroms:.2f} A shell"
+        )
+        print(f"Psi4 residues: {len(psi4_refine_shell.residues)}")
+        print(f"Psi4 atoms   : {len(psi4_refine_shell.atoms)}")
+        print(f"Psi4 caps    : {len(psi4_refine_shell.cap_atoms)}")
+        print(f"Psi4 charge  : protein={psi4_refine_protein_charge}, ligand={ligand_charge}")
+        print(f"Psi4 dE_bind : {psi4_refine_delta * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
     print(f"strain   : {terms.ligand_strain_hartree * HARTREE_TO_KCAL_MOL:.2f} kcal/mol")
     print(
         "dG terms : "

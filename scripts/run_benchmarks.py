@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 from psi4_ligands.binding import (
+    BoxBounds,
     DEFAULT_XTB_ALPB_SOLVENT,
     HARTREE_TO_KCAL_MOL,
     estimate_binding_free_energy_terms,
@@ -18,7 +20,9 @@ from psi4_ligands.binding import (
     infer_protein_fragment_charge,
     load_ligand_coords,
     normalize_xtb_alpb_solvent,
+    psi4_refined_interaction_energy,
     select_protein_box,
+    select_protein_box_bounds,
 )
 
 
@@ -28,10 +32,16 @@ class BenchmarkResult:
     selected_residues: int
     selected_atoms: int
     cap_atoms: int
+    selection_mode: str
     protein_charge: int
     ligand_charge: int
     complex_charge: int
     ligand_rotors: int
+    psi4_refine_residues: int | None
+    psi4_refine_atoms: int | None
+    psi4_refine_cap_atoms: int | None
+    psi4_refine_protein_charge: int | None
+    psi4_refine_dE_bind_kcal_mol: float | None
     docking_affinity_kcal_mol: float | None
     experimental_binding_kcal_mol: float | None
     e_complex_kcal_mol: float
@@ -72,6 +82,13 @@ def _parse_args() -> argparse.Namespace:
         help="Ligand-centered box padding in angstroms",
     )
     parser.add_argument(
+        "--common-box-config",
+        help=(
+            "JSON file with common box bounds. Use a top-level 'bounds' object, "
+            "or 'runs'/'prefixes' maps to assign bounds by run name or prefix."
+        ),
+    )
+    parser.add_argument(
         "--cap-box-residues",
         dest="cap_box_residues",
         action="store_true",
@@ -85,6 +102,27 @@ def _parse_args() -> argparse.Namespace:
         help="Disable capping for boxed selections",
     )
     parser.add_argument("--threads", type=int, default=1, help="Backend threads")
+    parser.add_argument(
+        "--psi4-refine",
+        action="store_true",
+        help="Compute an additional gas-phase Psi4 interaction energy on a ligand-contact shell",
+    )
+    parser.add_argument(
+        "--psi4-refine-cutoff-angstroms",
+        type=float,
+        default=3.5,
+        help="Ligand-contact shell cutoff for Psi4 refinement",
+    )
+    parser.add_argument(
+        "--psi4-method",
+        default="b3lyp",
+        help="Psi4 method for refinement",
+    )
+    parser.add_argument(
+        "--psi4-basis",
+        default="6-31g*",
+        help="Psi4 basis for refinement",
+    )
     parser.add_argument(
         "--xtb-alpb-solvent",
         default=DEFAULT_XTB_ALPB_SOLVENT,
@@ -180,22 +218,90 @@ def _kcal_mol(energy_hartree: float) -> float:
     return energy_hartree * HARTREE_TO_KCAL_MOL
 
 
+def _bounds_from_mapping(mapping: dict[str, object]) -> BoxBounds:
+    try:
+        return BoxBounds(
+            x_min=float(mapping["x_min"]),
+            x_max=float(mapping["x_max"]),
+            y_min=float(mapping["y_min"]),
+            y_max=float(mapping["y_max"]),
+            z_min=float(mapping["z_min"]),
+            z_max=float(mapping["z_max"]),
+        )
+    except KeyError as exc:
+        raise ValueError(f"Common box bounds missing key: {exc.args[0]}") from exc
+
+
+def _load_common_box_config(config_path: str | None) -> dict[str, object] | None:
+    if config_path is None:
+        return None
+    with Path(config_path).open() as handle:
+        config = json.load(handle)
+    if not isinstance(config, dict):
+        raise ValueError("Common box config must be a JSON object")
+    return config
+
+
+def _common_bounds_for_run(
+    run_name: str,
+    common_box_config: dict[str, object] | None,
+) -> BoxBounds | None:
+    if common_box_config is None:
+        return None
+
+    runs = common_box_config.get("runs", {})
+    if isinstance(runs, dict) and run_name in runs:
+        run_bounds = runs[run_name]
+        if not isinstance(run_bounds, dict):
+            raise ValueError(f"Common box bounds for run {run_name} must be an object")
+        return _bounds_from_mapping(run_bounds)
+
+    prefixes = common_box_config.get("prefixes", {})
+    if isinstance(prefixes, dict):
+        for prefix, prefix_bounds in prefixes.items():
+            if run_name.startswith(prefix):
+                if not isinstance(prefix_bounds, dict):
+                    raise ValueError(f"Common box bounds for prefix {prefix} must be an object")
+                return _bounds_from_mapping(prefix_bounds)
+
+    bounds = common_box_config.get("bounds")
+    if bounds is not None:
+        if not isinstance(bounds, dict):
+            raise ValueError("Top-level common box bounds must be an object")
+        return _bounds_from_mapping(bounds)
+
+    raise ValueError(
+        f"No common box bounds found for {run_name}; add top-level bounds, runs, or prefixes"
+    )
+
+
 def _run_one(
     run_dir: Path,
     manifest_row: dict[str, str] | None,
     args: argparse.Namespace,
+    common_box_config: dict[str, object] | None,
 ) -> BenchmarkResult:
     xtb_alpb_solvent = normalize_xtb_alpb_solvent(args.xtb_alpb_solvent)
     ligand_path = run_dir / "ligand.sdf"
     receptor_path = run_dir / "receptor.pdb"
 
     ligand_coords = load_ligand_coords(str(ligand_path))
-    box = select_protein_box(
-        str(receptor_path),
-        ligand_coords,
-        args.box_padding_angstroms,
-        cap_residues=args.cap_box_residues,
-    )
+    common_bounds = _common_bounds_for_run(run_dir.name, common_box_config)
+    if common_bounds is None:
+        box = select_protein_box(
+            str(receptor_path),
+            ligand_coords,
+            args.box_padding_angstroms,
+            cap_residues=args.cap_box_residues,
+        )
+        selection_mode = "ligand_box"
+    else:
+        box = select_protein_box_bounds(
+            str(receptor_path),
+            common_bounds,
+            cap_residues=args.cap_box_residues,
+        )
+        selection_mode = "common_box"
     protein_coords = list(box.atoms)
 
     protein_charge = infer_protein_fragment_charge(
@@ -236,6 +342,29 @@ def _run_one(
         calibration_offset_kcal_mol=args.calibration_offset_kcal_mol,
     )
 
+    psi4_refine_residues = None
+    psi4_refine_atoms = None
+    psi4_refine_cap_atoms = None
+    psi4_refine_protein_charge = None
+    psi4_refine_dE_bind = None
+    if args.psi4_refine:
+        psi4_refine_delta, psi4_shell, psi4_refine_protein_charge = (
+            psi4_refined_interaction_energy(
+                str(receptor_path),
+                ligand_coords,
+                method=args.psi4_method,
+                basis=args.psi4_basis,
+                cutoff_angstroms=args.psi4_refine_cutoff_angstroms,
+                cap_residues=args.cap_box_residues,
+                ligand_charge=ligand_charge,
+                threads=args.threads,
+            )
+        )
+        psi4_refine_residues = len(psi4_shell.residues)
+        psi4_refine_atoms = len(psi4_shell.atoms)
+        psi4_refine_cap_atoms = len(psi4_shell.cap_atoms)
+        psi4_refine_dE_bind = _kcal_mol(psi4_refine_delta)
+
     docking_affinity = None
     experimental_binding = None
     if manifest_row is not None:
@@ -252,10 +381,16 @@ def _run_one(
         selected_residues=len(box.residues),
         selected_atoms=len(protein_coords),
         cap_atoms=len(box.cap_atoms),
+        selection_mode=selection_mode,
         protein_charge=protein_charge,
         ligand_charge=ligand_charge,
         complex_charge=complex_charge,
         ligand_rotors=ligand_rotors,
+        psi4_refine_residues=psi4_refine_residues,
+        psi4_refine_atoms=psi4_refine_atoms,
+        psi4_refine_cap_atoms=psi4_refine_cap_atoms,
+        psi4_refine_protein_charge=psi4_refine_protein_charge,
+        psi4_refine_dE_bind_kcal_mol=psi4_refine_dE_bind,
         docking_affinity_kcal_mol=docking_affinity,
         experimental_binding_kcal_mol=experimental_binding,
         e_complex_kcal_mol=_kcal_mol(terms.e_complex_hartree),
@@ -339,10 +474,16 @@ def _write_tsv(results: list[BenchmarkResult], output_path: Path) -> None:
         "selected_residues",
         "selected_atoms",
         "cap_atoms",
+        "selection_mode",
         "protein_charge",
         "ligand_charge",
         "complex_charge",
         "ligand_rotors",
+        "psi4_refine_residues",
+        "psi4_refine_atoms",
+        "psi4_refine_cap_atoms",
+        "psi4_refine_protein_charge",
+        "psi4_refine_dE_bind_kcal_mol",
         "docking_affinity_kcal_mol",
         "experimental_binding_kcal_mol",
         "e_complex_kcal_mol",
@@ -385,21 +526,24 @@ def _write_markdown(
         "# Benchmark Report",
         "",
         f"Method: `{args.method}`",
-        f"Box padding: `{args.box_padding_angstroms}` A",
+        f"Selection: `{'common box config' if args.common_box_config else f'ligand box, {args.box_padding_angstroms} A padding'}`",
         f"Capping: `{'on' if args.cap_box_residues else 'off'}`",
         f"xTB solvent: `{normalize_xtb_alpb_solvent(args.xtb_alpb_solvent) or 'none'}`",
+        f"Psi4 refinement: `{'on' if args.psi4_refine else 'off'}`",
+        f"Psi4 refinement model: `{args.psi4_method}/{args.psi4_basis}`, gas phase, `{args.psi4_refine_cutoff_angstroms}` A contact shell",
         f"dG model: `dG_raw = interaction_scale * dE_gas + solvent_scale * dG_solv + strain_scale * strain + entropy`; `dG_bind = calibration_slope * dG_raw + calibration_offset`",
         f"Ligand conformers: `{args.ligand_conformers}`",
         f"Reference run: `{args.reference_run or (results[0].run if results else '')}`",
         "",
-        "| run | docking_affinity | experimental | dE_gas | dG_solv | strain | entropy | dG_raw | dG_bind | ddG_bind | experimental_ddG |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| run | selection | docking_affinity | experimental | dE_gas | dG_solv | psi4_refine_dE | strain | entropy | dG_raw | dG_bind | ddG_bind | experimental_ddG |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in results:
         lines.append(
-            f"| {row.run} | {_fmt(row.docking_affinity_kcal_mol, 3)} | "
+            f"| {row.run} | {row.selection_mode} | {_fmt(row.docking_affinity_kcal_mol, 3)} | "
             f"{_fmt(row.experimental_binding_kcal_mol)} | "
             f"{_fmt(row.gas_dE_bind_kcal_mol)} | {_fmt(row.solvent_correction_kcal_mol)} | "
+            f"{_fmt(row.psi4_refine_dE_bind_kcal_mol)} | "
             f"{_fmt(row.ligand_strain_kcal_mol)} | {_fmt(row.entropy_penalty_kcal_mol)} | "
             f"{_fmt(row.dG_uncalibrated_kcal_mol)} | {_fmt(row.dG_bind_kcal_mol)} | "
             f"{_fmt(row.ddG_bind_kcal_mol)} | {_fmt(row.experimental_ddG_kcal_mol)} |"
@@ -411,6 +555,7 @@ def main() -> int:
     args = _parse_args()
     benchmarks_dir = Path(args.benchmarks_dir).resolve()
     manifest = _load_manifest(benchmarks_dir / "selection_manifest.tsv")
+    common_box_config = _load_common_box_config(args.common_box_config)
     run_dirs = sorted(path for path in benchmarks_dir.iterdir() if path.is_dir())
     if args.runs:
         requested = set(args.runs)
@@ -418,7 +563,7 @@ def main() -> int:
 
     results: list[BenchmarkResult] = []
     for run_dir in run_dirs:
-        result = _run_one(run_dir, manifest.get(run_dir.name), args)
+        result = _run_one(run_dir, manifest.get(run_dir.name), args, common_box_config)
         results.append(result)
         report_tsv = benchmarks_dir / f"{args.report_prefix}.tsv"
         report_md = benchmarks_dir / f"{args.report_prefix}.md"
@@ -427,7 +572,12 @@ def main() -> int:
         _write_markdown(report_results, report_md, args)
         print(
             f"{result.run}: docking={_fmt(result.docking_affinity_kcal_mol, 3)} "
-            f"dE_bind={result.dE_bind_kcal_mol:.2f} dG_bind={result.dG_bind_kcal_mol:.2f}",
+            f"dE_bind={result.dE_bind_kcal_mol:.2f} dG_bind={result.dG_bind_kcal_mol:.2f}"
+            + (
+                f" psi4_refine_dE={result.psi4_refine_dE_bind_kcal_mol:.2f}"
+                if result.psi4_refine_dE_bind_kcal_mol is not None
+                else ""
+            ),
             flush=True,
         )
 

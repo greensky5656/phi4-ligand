@@ -78,6 +78,18 @@ Benchmark batch run:
 
 This writes `samples/benchmarks/benchmark_report.tsv` and `samples/benchmarks/benchmark_report.md`.
 
+Benchmark run with common pocket boxes and a Psi4 gas-phase contact-shell refinement:
+
+```bash
+.venv311/bin/python scripts/run_benchmarks.py \
+  --common-box-config samples/benchmarks/common_box_config.example.json \
+  --psi4-refine \
+  --psi4-method b3lyp \
+  --psi4-basis "6-31g*" \
+  --psi4-refine-cutoff-angstroms 3.5 \
+  --report-prefix benchmark_psi4_refine
+```
+
 ## Notes
 
 - Psi4 is vendored in this repo under `vendor/psi4`.
@@ -97,6 +109,8 @@ GFN-xTB support:
 - On Homebrew-based macOS installs, `tblite` needs `libomp` and `pkgconf` available during installation.
 - `./scripts/bootstrap.sh` installs `tblite` automatically when `libomp` is present.
 - xTB runs use `ALPB water` by default; disable it with `--xtb-alpb-solvent none`.
+- Psi4 refinement runs are gas-phase single-point interaction energies on a smaller ligand-contact shell.
+- `--common-box-config` accepts JSON `bounds`, `runs`, or `prefixes` entries so benchmark groups can use the same pocket box instead of ligand-specific boxes.
 - Boxed protein fragments are capped by default with backbone-based ACE/NME-style caps.
 - Capping can be disabled with `--no-cap-box-residues` or `./scripts/run_score.sh --no-cap`.
 - Protein and ligand charges default to `auto` for CLI runs.
